@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form học sinh</title>
+</head>
+<body>
+
+<h2 th:text="${student.id == null ? 'Thêm học sinh' : 'Cập nhật học sinh'}"></h2>
+
+<h2 th:text="${student.id == null} ? 'Thêm học sinh' : 'Cập nhật học sinh'"></h2>
+
+<form th:if="${student.id == null}" th:action="@{/students/add}" method="post">
+
+    <div>
+        Họ tên:
+        <input type="text" name="fullName" th:value="${student.fullName}">
+    </div>
+
+    <div>
+        Mã học sinh:
+        <input type="text" name="studentCode" th:value="${student.studentCode}">
+    </div>
+
+    <div>
+        Ngày sinh:
+        <input type="date" name="birthDate"
+               th:value="${student.birthDate != null} ? ${#temporals.format(student.birthDate, 'yyyy-MM-dd')} : ''">
+    </div>
+
+    <button type="submit">Thêm</button>
+</form>
+
+
+<form th:if="${student.id != null}" th:action="@{/students/edit}" method="post">
+
+    <input type="hidden" name="id" th:value="${student.id}">
+
+    <div>
+        Họ tên:
+        <input type="text" name="fullName" th:value="${student.fullName}">
+    </div>
+
+    <div>
+        Mã học sinh:
+        <input type="text" name="studentCode" th:value="${student.studentCode}">
+    </div>
+
+    <div>
+        Ngày sinh:
+        <input type="date" name="birthDate"
+               th:value="${student.birthDate != null} ? ${#temporals.format(student.birthDate, 'yyyy-MM-dd')} : ''">
+    </div>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+<br>
+<a th:href="@{/students}">Quay lại</a>
+
+</body>
+</html>

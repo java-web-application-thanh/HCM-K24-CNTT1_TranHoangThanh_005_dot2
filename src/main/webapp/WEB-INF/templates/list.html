@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách học sinh</title>
+</head>
+<body>
+
+<h2>Danh sách học sinh</h2>
+
+<form method="get" th:action="@{/students}">
+    <input type="text" name="keyword" placeholder="Tìm theo tên hoặc mã">
+    <button type="submit">Tìm</button>
+</form>
+
+<br>
+
+<a th:href="@{/students/add}">Thêm mới</a>
+
+<br><br>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>STT</th>
+        <th>Họ tên</th>
+        <th>Mã HS</th>
+        <th>Ngày sinh</th>
+        <th>Lớp</th>
+        <th>Điểm TB</th>
+        <th>Thao tác</th>
+    </tr>
+
+    <tr th:each="s, stat : ${students}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${s.fullName}"></td>
+        <td th:text="${s.studentCode}"></td>
+        <td th:text="${s.birthDate}"></td>
+        <td th:text="${s.className}"></td>
+        <td th:text="${s.averageScore}"></td>
+        <td>
+            <a th:href="@{'/students/edit/' + ${s.id}}">Sửa</a> |
+            <a th:href="@{'/students/delete/' + ${s.id}}"
+               onclick="return confirm('Bạn có chắc muốn xóa không?')">
+                Xóa
+            </a>
+        </td>
+    </tr>
+</table>
+
+<p th:if="${#lists.isEmpty(students)}" style="color:red">
+    Chưa có học sinh nào.
+</p>
+
+</body>
+</html>
